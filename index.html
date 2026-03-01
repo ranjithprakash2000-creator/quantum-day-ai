@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Day AI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#e2e8f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#1e293b;
+    padding:40px;
+    border-radius:16px;
+    width:500px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+h1{
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+.days{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.day:last-child{
+    grid-column:1 / span 2;
+    width:50%;
+    margin:auto;
+}
+
+.day{
+    padding:14px;
+    background:#334155;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.day:hover{
+    background:#3b82f6;
+}
+
+.day.active{
+    background:#2563eb;
+}
+
+#process{
+    margin-top:20px;
+    font-size:14px;
+    text-align:left;
+    min-height:120px;
+    opacity:0.85;
+}
+
+#result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.correct{
+    color:#22c55e;
+}
+
+.wrong{
+    color:#ef4444;
+}
+
+.line{
+    opacity:0;
+    transform:translateY(5px);
+    animation:fadeIn 0.4s forwards;
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 600px){
+
+    body{
+        padding:20px;
+        height:auto;
+    }
+
+    .container{
+        width:100%;
+        padding:25px;
+    }
+
+    h1{
+        font-size:20px;
+    }
+
+    .days{
+        gap:10px;
+    }
+
+    .day{
+        padding:12px;
+        font-size:14px;
+    }
+
+    #process{
+        font-size:13px;
+        min-height:100px;
+    }
+
+    #result{
+        font-size:16px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Quantum Day AI</h1>
+
+    <div class="days">
+        <div class="day">Sunday</div>
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+        <div class="day">Friday</div>
+        <div class="day">Saturday</div>
+    </div>
+
+    <div id="process"></div>
+    <div id="result"></div>
+</div>
+
+<script>
+
+const dayElements = document.querySelectorAll(".day");
+const process = document.getElementById("process");
+const result = document.getElementById("result");
+
+dayElements.forEach(day => {
+    day.addEventListener("click", () => {
+
+        dayElements.forEach(d => d.classList.remove("active"));
+        day.classList.add("active");
+
+        runAI(day.innerText);
+    });
+});
+
+function runAI(selectedDay){
+
+    process.innerHTML = "";
+    result.innerHTML = "";
+    result.className = "";
+
+    // SECRET system date check (user cannot see this step)
+    const today = new Date();
+    const realDay = today.toLocaleString('en-US', { weekday: 'long' });
+
+   const steps = [
+    "Contacting Elon Musk for universal alignment...",
+    "Waiting for Elon Musk to reply on WhatsApp...",
+    "Signal weak... boosting satellite power...",
+    "Asking God for approval...",
+    "Waiting for divine confirmation...",
+    "Heaven server responding slowly...",
+    "Stealing encrypted data from NASA...",
+    "Bypassing 47 firewalls...",
+    "Downloading top secret moon files...",
+    "Calculating on fingers...",
+    "Lost count... restarting calculation...",
+    "Using calculator just in case...",
+    "Unlocking 100% IQ brain capacity...",
+    "Brain overheating... cooling down...",
+    "Rechecking universal timeline...",
+    "Aligning planets correctly...",
+    "Final cosmic verification in progress..."
+];function showFinal(realDay, selectedDay){
+
+    setTimeout(() => {
+
+        if(selectedDay === realDay){
+            result.textContent = "Yes correct, today is " + selectedDay;
+            result.classList.add("correct");
+        } else {
+            result.textContent = "Wrong day";
+            result.classList.add("wrong");
+        }
+
+    }, 800);
+}
+
+    let index = 0;
+
+    function showNextStep(){
+        if(index < steps.length){
+            const div = document.createElement("div");
+            div.className = "line";
+            div.textContent = steps[index];
+            process.appendChild(div);
+
+            index++;
+            setTimeout(showNextStep, 900);
+        } else {
+            showFinal(realDay, selectedDay);
+        }
+    }
+
+    showNextStep();
+}
+
+function showFinal(realDay, selectedDay){
+
+    setTimeout(() => {
+
+        if(selectedDay === realDay){
+            result.textContent = "Prediction Accurate. You selected correctly.";
+            result.classList.add("correct");
+        } else {
+            result.textContent = "Prediction Failed. Today is " + realDay + ".";
+            result.classList.add("wrong");
+        }
+
+    }, 800);
+}
+
+</script>
+
+</body>
+</html>
